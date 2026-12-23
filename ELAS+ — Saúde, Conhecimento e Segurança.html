@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELAS+ — Saúde, Conhecimento e Segurança</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            cocoa: {
+              950: '#1c0c07',
+              900: '#2c140d',
+              800: '#3f1d14',
+              700: '#5a2b1e',
+            },
+            cream: {
+              100: '#f5ede3',
+              200: '#eadcc9',
+            },
+            blush: {
+              100: '#f3d9d7',
+              200: '#e8c2bf',
+            },
+            crimson: {
+              700: '#8b2e26',
+              800: '#6e211b',
+            }
+          },
+          borderRadius: {
+            card: '22px',
+            pill: '9999px',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: #2c140d;
+      color: #f5ede3;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    .screen-enter {
+      animation: fadeSlide 0.22s ease-out;
+    }
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .sheet-backdrop {
+      backdrop-filter: blur(4px);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-cocoa-900 text-cream-100 flex flex-col items-center">
+  <!-- Contentor principal responsivo estilo app mobile -->
+  <div id="app" class="w-full max-w-[460px] min-h-screen flex flex-col relative pb-24">
+    <!-- Cabeçalho superior fixo -->
+    <header class="sticky top-0 z-30 bg-cocoa-900/95 backdrop-blur px-4 pt-4 pb-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-full bg-cream-100 text-cocoa-900 flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 3c2.5 2.2 3.5 5 2.5 8.5 2.5-.5 4.5.8 5 3-2.5.8-4.5.6-6.5-.5.5 2.5-.3 5-2 7-1.7-2-2.5-4.5-2-7-2 1.1-4 1.3-6.5.5.5-2.2 2.5-3.5 5-3C8.5 8 9.5 5.2 12 3Z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <span class="font-extrabold tracking-wide text-base text-cream-100">ELAS+</span>
+      </div>
+
+      <button
+        id="lockBtn"
+        type="button"
+        title="Modo discreto (ocultar tela)"
+        aria-label="Ativar modo discreto"
+        class="w-10 h-10 rounded-xl bg-cream-100 text-cocoa-900 flex items-center justify-center shadow-sm hover:bg-cream-200 active:scale-95 transition cursor-pointer"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="5" y="11" width="14" height="10" rx="2" />
+          <path d="M8 11V7a4 4 0 0 1 8 0v4" stroke-linecap="round" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- Área de conteúdo dinâmico -->
+    <main id="mainContent" class="flex-1 px-4 space-y-5"></main>
+
+    <!-- Barra de navegação inferior (4 separadores) -->
+    <nav
+      aria-label="Navegação principal"
+      class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[460px] z-30 bg-cocoa-800/95 border-t border-cream-100/10 px-2 pt-2 pb-3 backdrop-blur"
+    >
+      <div class="grid grid-cols-4 gap-1 items-center text-center">
+        <button data-tab="inicio" type="button" class="nav-btn flex flex-col items-center justify-center py-1 rounded-2xl transition cursor-pointer">
+          <span class="nav-pill w-12 h-7 rounded-full flex items-center justify-center mb-0.5 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="text-[11px] font-medium">Início</span>
+        </button>
+
+        <button data-tab="conhecimento" type="button" class="nav-btn flex flex-col items-center justify-center py-1 rounded-2xl transition cursor-pointer">
+          <span class="nav-pill w-12 h-7 rounded-full flex items-center justify-center mb-0.5 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 6.5C9.8 4.8 6.8 4.5 4 5.5v13c2.8-1 5.8-.7 8 1 2.2-1.7 5.2-2 8-1v-13c-2.8-1-5.8-.7-8 1v13" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="text-[11px] font-medium">Conhecimento</span>
+        </button>
+
+        <button data-tab="seguranca" type="button" class="nav-btn flex flex-col items-center justify-center py-1 rounded-2xl transition cursor-pointer">
+          <span class="nav-pill w-12 h-7 rounded-full flex items-center justify-center mb-0.5 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3 4.5 6.2v5.6c0 5 3.2 9.4 7.5 10.7 4.3-1.3 7.5-5.7 7.5-10.7V6.2L12 3Z" stroke-linejoin="round" />
+              <path d="M12 9v5M9.5 11.5h5" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="text-[11px] font-medium">Segurança</span>
+        </button>
+
+        <button data-tab="saude" type="button" class="nav-btn flex flex-col items-center justify-center py-1 rounded-2xl transition cursor-pointer">
+          <span class="nav-pill w-12 h-7 rounded-full flex items-center justify-center mb-0.5 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 20.5s-7.5-4.7-9.5-9.8C1.2 7.4 3.6 4.5 6.8 4.5c2 0 3.9 1 5.2 2.6 1.3-1.6 3.2-2.6 5.2-2.6 3.2 0 5.6 2.9 4.3 6.2-2 5.1-9.5 9.8-9.5 9.8Z" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="text-[11px] font-medium">Saúde</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Sobreposição do modo discreto com PIN local opcional (SHA-256) -->
+    <div
+      id="discreetOverlay"
+      class="hidden fixed inset-0 z-50 bg-cocoa-950/95 sheet-backdrop flex items-center justify-center p-6 text-center"
+    >
+      <div class="w-full max-w-[330px] rounded-card bg-cream-100 text-cocoa-900 p-6 shadow-2xl space-y-4">
+        <div class="w-12 h-12 rounded-2xl bg-cocoa-900 text-cream-100 flex items-center justify-center mx-auto">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="5" y="11" width="14" height="10" rx="2" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-cocoa-700">Modo discreto ativo</p>
+          <h2 class="text-lg font-bold mt-1">Conteúdo ocultado</h2>
+          <p class="text-xs text-cocoa-700 mt-1.5 leading-relaxed">
+            Suas informações de saúde e segurança estão protegidas na tela.
+          </p>
+        </div>
+        <div id="pinUnlockBox" class="hidden space-y-2 text-left">
+          <label for="unlockPinInput" class="block text-[11px] font-semibold text-cocoa-700">PIN local de desbloqueio</label>
+          <input
+            id="unlockPinInput"
+            type="password"
+            inputmode="numeric"
+            maxlength="8"
+            placeholder="Digite seu PIN"
+            class="w-full px-3 py-2.5 rounded-xl bg-cream-200 text-cocoa-900 text-sm text-center tracking-widest border border-cocoa-900/15 focus:outline-none"
+          />
+          <p id="unlockPinError" class="hidden text-[11px] font-semibold text-crimson-700 text-center">
+            PIN incorreto. Tente novamente.
+          </p>
+        </div>
+        <button
+          id="unlockBtn"
+          type="button"
+          class="w-full py-3 rounded-2xl bg-cocoa-900 text-cream-100 font-semibold text-sm hover:bg-cocoa-700 transition cursor-pointer"
+        >
+          Desbloquear ELAS+
+        </button>
+      </div>
+    </div>
+
+    <!-- Gaveta / Modal inferior para detalhes e formulários -->
+    <div
+      id="sheetModal"
+      class="hidden fixed inset-0 z-40 bg-black/65 sheet-backdrop flex items-end justify-center"
+    >
+      <div
+        id="sheetPanel"
+        class="w-full max-w-[460px] max-h-[86vh] rounded-t-[28px] bg-cream-100 text-cocoa-900 p-5 overflow-y-auto space-y-4 shadow-2xl screen-enter"
+      >
+        <div class="flex items-center justify-between border-b border-cocoa-900/10 pb-3">
+          <h3 id="sheetTitle" class="text-base font-extrabold text-cocoa-900"></h3>
+          <button
+            id="closeSheetBtn"
+            type="button"
+            aria-label="Fechar"
+            class="w-8 h-8 rounded-full bg-cream-200 text-cocoa-900 flex items-center justify-center font-bold hover:bg-cocoa-900 hover:text-cream-100 transition cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+        <div id="sheetBody" class="space-y-3 text-sm leading-relaxed"></div>
+      </div>
+    </div>
+
+    <!-- Toast discreto -->
+    <div
+      id="toast"
+      class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-cream-100 text-cocoa-900 text-xs font-bold shadow-lg"
+    ></div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'elas_plus_clean_v1';
+
+      const DEFAULT_STATE = {
+        activeTab: 'inicio',
+        locked: false,
+        pinHash: '',
+        reminders: [],
+        appointments: [],
+        preventive: {
+          lastExam: '',
+          method: '',
+          nextDue: '',
+          status: 'Não registrado',
+          notes: '',
+        },
+        testing: {
+          lastTest: '',
+          hiv: '',
+          syphilis: '',
+          hepB: '',
+          hepC: '',
+          windowNote: 'A janela imunológica varia conforme o tipo de exame e exposição. Consulte um serviço de saúde.',
+        }
+      };
+
+      const EDUCATION_TOPICS = {
+        prevencao: {
+          title: 'Prevenção Combinada',
+          subtitle: 'Conheça as formas de prevenção',
+          body: [
+            'A prevenção combinada associa estratégias biomédicas, comportamentais e estruturais de acordo com o momento de vida de cada pessoa.',
+            'Inclui preservativos internos e externos, testagem regular, vacinação (como HPV e hepatite B), PrEP (pré-exposição) e PEP (pós-exposição em até 72 horas).'
+          ],
+          tips: ['PEP: iniciar o mais rápido possível, até 72h.', 'PrEP: acompanhamento periódico em serviço de saúde.', 'Preservativos protegem contra ISTs e gestação não planejada.']
+        },
+        ists: {
+          title: 'Infecções Sexualmente Transmissíveis',
+          subtitle: 'Principais sintomas',
+          body: [
+            'Muitas ISTs podem ser assintomáticas, o que torna a testagem periódica fundamental mesmo sem queixas.',
+            'Quando há sinais, podem incluir corrimento incomum, feridas ou úlceras genitais, dor pélvica, ardor ao urinar ou verrugas.'
+          ],
+          tips: ['Evite automedicação; procure avaliação profissional.', 'Parcerias sexuais também podem precisar de orientação.']
+        },
+        testes: {
+          title: 'Testes rápidos',
+          subtitle: 'Quando buscar a testagem?',
+          body: [
+            'Testes rápidos para HIV, sífilis e hepatites B e C estão disponíveis gratuitamente em Unidades Básicas de Saúde (UBS) e Centros de Testagem.',
+            'O resultado costuma sair em poucos minutos, com sigilo e aconselhamento.'
+          ],
+          tips: ['Repita após exposição de risco respeitando a janela imunológica.', 'Em caso de reagente, o acolhimento inicia o cuidado imediato.']
+        },
+        hpv: {
+          title: 'HPV e câncer do colo do útero',
+          subtitle: 'Conheça o teste molecular de DNA-HPV',
+          body: [
+            'O HPV é muito comum e a maioria das infecções é transitória, mas cepas de alto risco persistentes podem causar lesões precursoras.',
+            'O rastreamento organizado e a vacinação contra o HPV reduzem drasticamente o risco de câncer do colo do útero.'
+          ],
+          tips: ['Leve seus exames anteriores às consultas.', 'Tire dúvidas sobre intervalos de retorno com a equipe de saúde.']
+        }
+      };
+
+      const SAFETY_DETAILS = {
+        atendimento: {
+          title: 'Onde buscar atendimento',
+          body: 'Casas da Mulher Brasileira, Delegacias Especializadas de Atendimento à Mulher (DEAMs), delegacias da Polícia Civil e Defensoria Pública oferecem orientação jurídica e acolhimento.',
+          ctaLabel: 'Ligar 180',
+          ctaHref: 'tel:180'
+        },
+        sus: {
+          title: 'Acolhimento no SUS',
+          body: 'Unidades Básicas de Saúde, maternidades de referência e serviços especializados realizam escuta qualificada, profilaxias, contracepção de emergência e encaminhamento sigiloso.',
+          ctaLabel: 'Emergência · 190',
+          ctaHref: 'tel:190'
+        },
+        denuncie: {
+          title: 'Denuncie',
+          body: 'Violência física, psicológica, sexual, patrimonial e moral são crimes ou violações de direitos. Se houver perigo imediato, acione a Polícia Militar pelo 190.',
+          ctaLabel: 'Central 180',
+          ctaHref: 'tel:180'
+        }
+      };
+
+      function cloneDefaultState() {
+        return {
+          activeTab: 'inicio',
+          locked: false,
+          pinHash: '',
+          reminders: [],
+          appointments: [],
+          preventive: { ...DEFAULT_STATE.preventive },
+          testing: { ...DEFAULT_STATE.testing },
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return cloneDefaultState();
+          const parsed = JSON.parse(raw);
+          const base = cloneDefaultState();
+          return {
+            activeTab: ['inicio', 'conhecimento', 'seguranca', 'saude'].includes(parsed.activeTab) ? parsed.activeTab : 'inicio',
+            locked: Boolean(parsed.locked),
+            pinHash: typeof parsed.pinHash === 'string' ? parsed.pinHash : '',
+            reminders: Array.isArray(parsed.reminders) ? parsed.reminders : [],
+            appointments: Array.isArray(parsed.appointments) ? parsed.appointments : [],
+            preventive: { ...base.preventive, ...(parsed.preventive && typeof parsed.preventive === 'object' ? parsed.preventive : {}) },
+            testing: { ...base.testing, ...(parsed.testing && typeof parsed.testing === 'object' ? parsed.testing : {}) },
+          };
+        } catch (err) {
+          console.warn('Falha ao carregar estado:', err);
+          return cloneDefaultState();
+        }
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.warn('Falha ao salvar estado:', err);
+        }
+      }
+
+      function fallbackHash(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return 'fnv1a:' + (h >>> 0).toString(16);
+      }
+
+      async function hashPin(pin) {
+        const clean = String(pin || '').trim();
+        if (!clean) return '';
+        if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+          try {
+            const buf = new TextEncoder().encode('elas_plus_pin:' + clean);
+            const digest = await window.crypto.subtle.digest('SHA-256', buf);
+            const bytes = Array.from(new Uint8Array(digest));
+            return 'sha256:' + bytes.map(b => b.toString(16).padStart(2, '0')).join('');
+          } catch (err) {
+            return fallbackHash(clean);
+          }
+        }
+        return fallbackHash(clean);
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add('hidden'), 2200);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function formatDateBr(iso) {
+        if (!iso) return 'Não informado';
+        const parts = String(iso).split('-');
+        if (parts.length !== 3) return escapeHtml(iso);
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+      }
+
+      function quickActionButtonsHtml() {
+        const items = [
+          { key: 'reminders', label: 'Lembretes', icon: '<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M12 9v4M10 11h4"/>' },
+          { key: 'appointments', label: 'Consultas', icon: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>' },
+          { key: 'preventive', label: 'Preventivo', icon: '<path d="M9 3h6M12 3v6l4 9H8l4-9V3Z"/>' },
+          { key: 'testing', label: 'Testagem', icon: '<path d="M12 3.5c3.5 4.5 6 7.6 6 10.8a6 6 0 1 1-12 0c0-3.2 2.5-6.3 6-10.8Z"/><path d="M12 12v4M10 14h4"/>' },
+        ];
+        return `
+          <div class="grid grid-cols-4 gap-2">
+            ${items.map(it => `
+              <button
+                type="button"
+                data-health-sheet="${it.key}"
+                class="rounded-2xl bg-cream-100 text-cocoa-900 py-3 px-1.5 flex flex-col items-center justify-center gap-1.5 shadow-sm hover:bg-cream-200 active:scale-[0.98] transition cursor-pointer"
+              >
+                <svg class="w-5 h-5 text-cocoa-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  ${it.icon}
+                </svg>
+                <span class="text-[11px] font-semibold leading-tight">${it.label}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      function renderDataManagementCard(context) {
+        const hasPin = Boolean(state.pinHash);
+        return `
+          <div class="rounded-2xl bg-cream-200 p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <p class="font-bold text-xs uppercase tracking-wider text-cocoa-700">Proteção local</p>
+              <span class="text-[11px] font-semibold text-cocoa-700">${hasPin ? 'PIN ativo' : 'Sem PIN'}</span>
+            </div>
+            <div class="space-y-2">
+              <label class="block text-[11px] font-semibold text-cocoa-900">PIN local do modo discreto (SHA-256 opcional)</label>
+              <div class="flex gap-2">
+                <input
+                  type="password"
+                  inputmode="numeric"
+                  maxlength="8"
+                  data-pin-input="${context}"
+                  placeholder="${hasPin ? 'Novo PIN (4-8 dígitos)' : 'Definir PIN (4-8 dígitos)'}"
+                  class="flex-1 px-3 py-2 rounded-xl bg-cream-100 text-cocoa-900 text-xs border border-cocoa-900/15"
+                />
+                <button type="button" data-save-pin="${context}" class="px-3 py-2 rounded-xl bg-cocoa-900 text-cream-100 text-xs font-bold cursor-pointer">
+                  Salvar
+                </button>
+                ${hasPin ? `
+                  <button type="button" data-remove-pin="${context}" class="px-2.5 py-2 rounded-xl bg-cream-100 text-crimson-700 text-xs font-bold border border-crimson-700/25 cursor-pointer">
+                    Remover
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function bindDataManagement(context, reopenFn) {
+        const body = document.getElementById('sheetBody');
+
+        body.querySelector(`[data-save-pin="${context}"]`)?.addEventListener('click', async () => {
+          const input = body.querySelector(`[data-pin-input="${context}"]`);
+          const val = (input?.value || '').trim();
+          if (val.length < 4) {
+            showToast('Digite um PIN de 4 a 8 dígitos');
+            return;
+          }
+          state.pinHash = await hashPin(val);
+          saveState();
+          if (typeof reopenFn === 'function') reopenFn();
+          showToast('PIN local salvo');
+        });
+
+        body.querySelector(`[data-remove-pin="${context}"]`)?.addEventListener('click', () => {
+          state.pinHash = '';
+          saveState();
+          if (typeof reopenFn === 'function') reopenFn();
+          showToast('PIN removido');
+        });
+      }
+
+      function renderInicio() {
+        const activeReminders = state.reminders.filter(r => r.active).length;
+        const saudeDesc = activeReminders > 0
+          ? `Prevenção e organização · ${activeReminders} ${activeReminders === 1 ? 'lembrete ativo' : 'lembretes ativos'}`
+          : 'Prevenção e organização do cuidado';
+
+        return `
+          <div class="screen-enter space-y-5">
+            <section class="rounded-card bg-cocoa-800 p-5 flex items-center justify-between gap-3 shadow-sm">
+              <div class="space-y-3">
+                <span class="inline-block px-3 py-1 rounded-full bg-cocoa-700/80 text-[10px] font-bold tracking-wider uppercase text-cream-200">
+                  Prevenção &amp; Autocuidado
+                </span>
+                <h1 class="text-[22px] font-extrabold leading-[1.18] text-cream-100">
+                  Informação<br />é cuidado.<br />Conhecimento<br />é liberdade.
+                </h1>
+                <button
+                  type="button"
+                  data-goto-tab="conhecimento"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-cream-200 text-cocoa-900 font-bold text-xs hover:bg-cream-100 transition cursor-pointer"
+                >
+                  Explore o guia <span>→</span>
+                </button>
+              </div>
+
+              <div class="w-24 h-24 shrink-0 rounded-full border-2 border-cream-200/40 bg-cocoa-900/60 flex items-center justify-center">
+                <svg class="w-16 h-16 text-cream-200" viewBox="0 0 80 80" fill="none">
+                  <circle cx="40" cy="40" r="35" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5" />
+                  <circle cx="28" cy="36" r="7" fill="#c98a73" />
+                  <path d="M18 58c1-8 5-13 10-13s9 5 10 13" fill="#c98a73" />
+                  <circle cx="52" cy="36" r="7" fill="#e6b89c" />
+                  <path d="M42 58c1-8 5-13 10-13s9 5 10 13" fill="#e6b89c" />
+                  <circle cx="40" cy="32" r="8" fill="#f5ede3" />
+                  <path d="M28 60c1.5-10 6.2-16 12-16s10.5 6 12 16" fill="#f5ede3" />
+                </svg>
+              </div>
+            </section>
+
+            <section class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h2 class="text-base font-bold text-cream-100">Saúde em um toque</h2>
+                <button type="button" data-goto-tab="saude" class="text-xs text-cream-200/80 hover:text-cream-100 cursor-pointer">
+                  Ver tudo
+                </button>
+              </div>
+              ${quickActionButtonsHtml()}
+            </section>
+
+            <section class="space-y-2.5">
+              <h2 class="text-base font-bold text-cream-100">Áreas principais</h2>
+              <div class="space-y-3">
+                <button type="button" data-goto-tab="conhecimento" class="w-full rounded-card bg-cream-100 text-cocoa-900 p-4 flex items-center justify-between shadow-sm hover:bg-cream-200 transition cursor-pointer text-left">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-cocoa-900 text-cream-100 flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <path d="M12 6.5C9.8 4.8 6.8 4.5 4 5.5v13c2.8-1 5.8-.7 8 1 2.2-1.7 5.2-2 8-1v-13c-2.8-1-5.8-.7-8 1v13" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p class="font-bold text-sm leading-snug">Conhecimento</p>
+                      <p class="text-xs text-cocoa-700">Infecções Sexualmente Transmissíveis</p>
+                    </div>
+                  </div>
+                  <span class="text-cocoa-700 text-lg font-semibold">›</span>
+                </button>
+
+                <button type="button" data-goto-tab="seguranca" class="w-full rounded-card bg-cream-100 text-cocoa-900 p-4 flex items-center justify-between shadow-sm hover:bg-cream-200 transition cursor-pointer text-left">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-blush-100 text-crimson-700 flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <path d="M12 3 4.5 6.2v5.6c0 5 3.2 9.4 7.5 10.7 4.3-1.3 7.5-5.7 7.5-10.7V6.2L12 3Z" stroke-linejoin="round" />
+                        <path d="M12 9v5M9.5 11.5h5" stroke-linecap="round" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p class="font-bold text-sm leading-snug">Segurança</p>
+                      <p class="text-xs text-cocoa-700">Acolhimento e rede de proteção</p>
+                    </div>
+                  </div>
+                  <span class="text-cocoa-700 text-lg font-semibold">›</span>
+                </button>
+
+                <button type="button" data-goto-tab="saude" class="w-full rounded-card bg-cream-100 text-cocoa-900 p-4 flex items-center justify-between shadow-sm hover:bg-cream-200 transition cursor-pointer text-left">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-cocoa-900 text-cream-100 flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <path d="M12 20.5s-7.5-4.7-9.5-9.8C1.2 7.4 3.6 4.5 6.8 4.5c2 0 3.9 1 5.2 2.6 1.3-1.6 3.2-2.6 5.2-2.6 3.2 0 5.6 2.9 4.3 6.2-2 5.1-9.5 9.8-9.5 9.8Z" stroke-linejoin="round" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p class="font-bold text-sm leading-snug">Saúde</p>
+                      <p class="text-xs text-cocoa-700">${escapeHtml(saudeDesc)}</p>
+                    </div>
+                  </div>
+                  <span class="text-cocoa-700 text-lg font-semibold">›</span>
+                </button>
+              </div>
+            </section>
+
+            <section class="rounded-card bg-blush-100 text-cocoa-900 p-5 space-y-3.5 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold tracking-wider uppercase text-crimson-700">Ajuda imediata</span>
+                <button type="button" data-goto-tab="seguranca" class="text-xs font-semibold underline text-cocoa-900 cursor-pointer">
+                  Rede de proteção
+                </button>
+              </div>
+              <h2 class="text-xl font-extrabold text-cocoa-900">Em risco agora?</h2>
+              <a
+                href="tel:190"
+                class="w-full py-3.5 rounded-2xl bg-crimson-700 hover:bg-crimson-800 text-cream-100 font-bold text-sm flex items-center justify-center gap-2 transition"
+              >
+                <span>Polícia · 190</span>
+                <span>📞</span>
+              </a>
+              <p class="text-center text-xs text-cocoa-700">
+                A ligação é gratuita de qualquer lugar do Brasil
+              </p>
+            </section>
+          </div>
+        `;
+      }
+
+      function renderConhecimento() {
+        const topics = [
+          { key: 'prevencao', title: 'Prevenção Combinada', sub: 'Conheça as formas de prevenção', icon: '<path d="M12 3 4.5 6.2v5.6c0 5 3.2 9.4 7.5 10.7 4.3-1.3 7.5-5.7 7.5-10.7V6.2L12 3Z"/>' },
+          { key: 'ists', title: 'Infecções Sexualmente Transmissíveis', sub: 'Principais sintomas', icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>' },
+          { key: 'testes', title: 'Testes rápidos', sub: 'Quando buscar a testagem?', icon: '<path d="M12 3.5c3.5 4.5 6 7.6 6 10.8a6 6 0 1 1-12 0c0-3.2 2.5-6.3 6-10.8Z"/>' },
+          { key: 'hpv', title: 'HPV e câncer do colo do útero', sub: 'Conheça o novo teste de DNA-HPV', icon: '<path d="M9 3h6M12 3v6l4 9H8l4-9V3Z"/>' },
+        ];
+
+        return `
+          <div class="screen-enter space-y-5">
+            <div class="space-y-1 pt-1">
+              <h1 class="text-2xl font-extrabold text-cream-100">Conhecimento</h1>
+              <p class="text-sm text-cream-200/85 leading-relaxed">
+                Aprenda no seu ritmo e faça escolhas informadas sobre seu corpo e sua saúde.
+              </p>
+            </div>
+
+            <section class="rounded-card bg-cocoa-800 p-5 space-y-1.5">
+              <div class="flex items-center gap-2 text-[11px] font-bold tracking-wider uppercase text-cream-200/80">
+                <span>📖</span>
+                <span>Trilha de aprendizagem</span>
+              </div>
+              <h2 class="text-lg font-extrabold text-cream-100">Educação Libertadora</h2>
+              <p class="text-xs text-cream-200/80">Infecções Sexualmente Transmissíveis</p>
+            </section>
+
+            <section class="space-y-2.5">
+              <h2 class="text-base font-bold text-cream-100">Temas da trilha</h2>
+              <div class="space-y-3">
+                ${topics.map(t => `
+                  <button type="button" data-topic="${t.key}" class="w-full rounded-card bg-cream-100 text-cocoa-900 p-4 flex items-center justify-between shadow-sm hover:bg-cream-200 transition cursor-pointer text-left">
+                    <div class="flex items-center gap-3.5">
+                      <div class="w-11 h-11 rounded-2xl bg-cocoa-900 text-cream-100 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                          ${t.icon}
+                        </svg>
+                      </div>
+                      <div>
+                        <p class="font-bold text-sm leading-snug">${t.title}</p>
+                        <p class="text-xs text-cocoa-700">${t.sub}</p>
+                      </div>
+                    </div>
+                    <span class="text-cocoa-700 text-lg font-semibold">›</span>
+                  </button>
+                `).join('')}
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      function renderSeguranca() {
+        return `
+          <div class="screen-enter space-y-5">
+            <div class="space-y-1 pt-1">
+              <h1 class="text-2xl font-extrabold text-cream-100">Segurança</h1>
+              <p class="text-sm text-cream-200/85 leading-relaxed">
+                Você não está sozinha. Encontre acolhimento, orientação e serviços de proteção.
+              </p>
+            </div>
+
+            <section class="rounded-card bg-blush-100 text-cocoa-900 p-5 space-y-3.5 shadow-sm">
+              <h2 class="text-lg font-extrabold text-cocoa-900">Precisa de ajuda?</h2>
+              <div class="grid grid-cols-2 gap-2.5">
+                <a
+                  href="tel:180"
+                  class="py-3 px-3 rounded-2xl bg-crimson-700 hover:bg-crimson-800 text-cream-100 font-bold text-xs flex items-center justify-center gap-1.5 transition"
+                >
+                  <span>Ligue 180</span>
+                  <span>📞</span>
+                </a>
+                <a
+                  href="https://wa.me/5561996565008"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="py-3 px-3 rounded-2xl bg-cocoa-900 hover:bg-cocoa-700 text-cream-100 font-bold text-xs flex items-center justify-center gap-1.5 transition"
+                >
+                  <span>Whatsapp</span>
+                  <span>💬</span>
+                </a>
+              </div>
+              <div class="text-center text-xs text-cocoa-700 space-y-0.5">
+                <p class="font-medium text-cocoa-900">Central de Atendimento à Mulher</p>
+                <p>A ligação é gratuita de qualquer lugar do Brasil</p>
+              </div>
+            </section>
+
+            <section class="space-y-2.5">
+              <h2 class="text-base font-bold text-cream-100">Rede de proteção</h2>
+              <div class="space-y-3">
+                <button type="button" data-safety="atendimento" class="w-full rounded-card bg-cream-100 text-cocoa-900 p-4 flex items-center justify-between shadow-sm hover:bg-cream-200 transition cursor-pointer text-left">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-blush-100 text-crimson-700 flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <path d="M12 3 4.5 6.2v5.6c0 5 3.2 9.4 7.5 10.7 4.3-1.3 7.5-5.7 7.5-10.7V6.2L12 3Z" stroke-linejoin="round" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p class="font-bold text-sm">Onde buscar atendimento</p>
+                      <p class="text-xs text-cocoa-700">Casa da Mulher Brasileira, Delegacias de Polícia, Delegacia da Mulher</p>
+                    </div>
+                  </div>
+                  <span class="text-cocoa-700 text-lg font-semibold">›</span>
+                </button>
+
+                <button type="button" data-safety="sus" class="w-full rounded-card bg-cream-100 text-cocoa-900 p-4 flex items-center justify-between shadow-sm hover:bg-cream-200 transition cursor-pointer text-left">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-cream-200 text-cocoa-900 flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p class="font-bold text-sm">Acolhimento no SUS</p>
+                      <p class="text-xs text-cocoa-700">A unidade de saúde pode orientar sobre os próximos passos</p>
+                    </div>
+                  </div>
+                  <span class="text-cocoa-700 text-lg font-semibold">›</span>
+                </button>
+              </div>
+            </section>
+
+            <section class="space-y-2.5">
+              <h2 class="text-base font-bold text-cream-100">Violência contra a mulher</h2>
+              <button type="button" data-safety="denuncie" class="w-full rounded-card bg-cream-100 text-cocoa-900 p-4 flex items-center justify-between shadow-sm hover:bg-cream-200 transition cursor-pointer text-left">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-11 h-11 rounded-2xl bg-blush-100 text-crimson-700 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                      <path d="m3 11 14-5v12L3 13v-2Z" stroke-linejoin="round" />
+                      <path d="M17 9a3 3 0 0 1 0 6" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-bold text-sm">Denuncie</p>
+                    <p class="text-xs text-cocoa-700">Violência física, psicológica, sexual, patrimonial e moral</p>
+                  </div>
+                </div>
+                <span class="text-cocoa-700 text-lg font-semibold">›</span>
+              </button>
+            </section>
+          </div>
+        `;
+      }
+
+      function renderSaude() {
+        const prevSub = state.preventive.lastExam
+          ? `Último: ${formatDateBr(state.preventive.lastExam)}${state.preventive.method ? ` · ${state.preventive.method}` : ''}`
+          : 'Citologia cervical / teste de DNA-HPV · Sem registro';
+        const testSub = state.testing.lastTest
+          ? `Última testagem: ${formatDateBr(state.testing.lastTest)}`
+          : 'HIV, sífilis e hepatites B e C · Sem registro';
+
+        const cards = [
+          { key: 'reminders', title: 'Lembretes inteligentes', sub: `Medicamentos, PrEP/PEP e retornos (${state.reminders.length})`, icon: '<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M12 9v4M10 11h4"/>' },
+          { key: 'appointments', title: 'Histórico de consultas', sub: `Consultas e exames (${state.appointments.length})`, icon: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>' },
+          { key: 'preventive', title: 'Exame preventivo', sub: prevSub, icon: '<path d="M9 3h6M12 3v6l4 9H8l4-9V3Z"/>' },
+          { key: 'testing', title: 'Testagem rápida para IST', sub: testSub, icon: '<path d="M12 3.5c3.5 4.5 6 7.6 6 10.8a6 6 0 1 1-12 0c0-3.2 2.5-6.3 6-10.8Z"/>' },
+        ];
+
+        return `
+          <div class="screen-enter space-y-5">
+            <div class="space-y-1 pt-1">
+              <h1 class="text-2xl font-extrabold text-cream-100">Saúde</h1>
+              <p class="text-sm text-cream-200/85">Cuide da sua saúde sexual e reprodutiva no seu ritmo.</p>
+            </div>
+
+            ${quickActionButtonsHtml()}
+
+            <section class="rounded-card bg-cream-100 text-cocoa-900 p-5 space-y-2.5 shadow-sm">
+              <div class="flex items-center gap-2 text-[11px] font-bold tracking-wider uppercase text-cocoa-700">
+                <span>🧰</span>
+                <span>Prevenção e testagem</span>
+              </div>
+              <h2 class="text-xl font-extrabold text-cocoa-900">Saúde reprodutiva</h2>
+              <p class="text-xs text-cocoa-700 leading-relaxed">
+                Saiba onde fazer testes rápidos e conheça PrEP, PEP, preservativos e contracepção.
+              </p>
+              <button
+                type="button"
+                data-health-sheet="reproductive"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-cocoa-900 text-cream-100 text-xs font-bold hover:bg-cocoa-700 transition cursor-pointer"
+              >
+                <span>Ver opções de cuidado</span>
+                <span>→</span>
+              </button>
+            </section>
+
+            <section class="space-y-2.5">
+              <h2 class="text-base font-bold text-cream-100">Organize seu cuidado</h2>
+              <div class="space-y-3">
+                ${cards.map(c => `
+                  <button type="button" data-health-sheet="${c.key}" class="w-full rounded-card bg-cream-100 text-cocoa-900 p-4 flex items-center justify-between shadow-sm hover:bg-cream-200 transition cursor-pointer text-left">
+                    <div class="flex items-center gap-3.5">
+                      <div class="w-11 h-11 rounded-2xl bg-cocoa-900 text-cream-100 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                          ${c.icon}
+                        </svg>
+                      </div>
+                      <div>
+                        <p class="font-bold text-sm">${escapeHtml(c.title)}</p>
+                        <p class="text-xs text-cocoa-700">${escapeHtml(c.sub)}</p>
+                      </div>
+                    </div>
+                    <span class="text-cocoa-700 text-lg font-semibold">›</span>
+                  </button>
+                `).join('')}
+              </div>
+            </section>
+
+            <div class="rounded-2xl bg-cocoa-800/90 border border-cream-100/10 p-4 flex items-center gap-3 text-xs text-cream-200/85">
+              <span class="w-5 h-5 rounded-full border border-cream-200/60 flex items-center justify-center text-[11px] shrink-0">i</span>
+              <p>As orientações não substituem o atendimento profissional.</p>
+            </div>
+          </div>
+        `;
+      }
+
+      function openSheet(title, html) {
+        document.getElementById('sheetTitle').textContent = title;
+        document.getElementById('sheetBody').innerHTML = html;
+        document.getElementById('sheetModal').classList.remove('hidden');
+      }
+
+      function closeSheet() {
+        document.getElementById('sheetModal').classList.add('hidden');
+      }
+
+      function openTopicSheet(key) {
+        const t = EDUCATION_TOPICS[key];
+        if (!t) return;
+        openSheet(t.title, `
+          <p class="text-xs font-semibold uppercase tracking-wider text-cocoa-700">${escapeHtml(t.subtitle)}</p>
+          ${t.body.map(p => `<p class="text-cocoa-900">${escapeHtml(p)}</p>`).join('')}
+          <div class="rounded-2xl bg-cream-200 p-3.5 space-y-1.5">
+            <p class="text-xs font-bold text-cocoa-900">Pontos essenciais</p>
+            <ul class="list-disc pl-4 text-xs text-cocoa-700 space-y-1">
+              ${t.tips.map(tip => `<li>${escapeHtml(tip)}</li>`).join('')}
+            </ul>
+          </div>
+        `);
+      }
+
+      function openSafetySheet(key) {
+        const s = SAFETY_DETAILS[key];
+        if (!s) return;
+        openSheet(s.title, `
+          <p class="text-cocoa-900">${escapeHtml(s.body)}</p>
+          <a href="${escapeHtml(s.ctaHref)}" class="w-full py-3 rounded-2xl bg-crimson-700 text-cream-100 font-bold text-xs flex items-center justify-center">
+            ${escapeHtml(s.ctaLabel)}
+          </a>
+        `);
+      }
+
+      function openHealthSheet(key) {
+        if (key === 'reproductive') {
+          openSheet('Saúde reprodutiva', `
+            <div class="space-y-2.5 text-xs">
+              <div class="rounded-2xl bg-cream-200 p-3.5">
+                <p class="font-bold text-cocoa-900">Testagem rápida gratuita</p>
+                <p class="text-cocoa-700 mt-0.5">Disponível em UBS e Centros de Testagem para HIV, sífilis e hepatites.</p>
+              </div>
+              <div class="rounded-2xl bg-cream-200 p-3.5">
+                <p class="font-bold text-cocoa-900">PrEP e PEP</p>
+                <p class="text-cocoa-700 mt-0.5">PEP em até 72h após exposição; PrEP com acompanhamento contínuo.</p>
+              </div>
+              <div class="rounded-2xl bg-cream-200 p-3.5">
+                <p class="font-bold text-cocoa-900">Contracepção e preservativos</p>
+                <p class="text-cocoa-700 mt-0.5">Métodos de barreira, hormonais, DIU e contracepção de emergência no SUS.</p>
+              </div>
+            </div>
+          `);
+          return;
+        }
+
+        if (key === 'reminders') {
+          const listHtml = state.reminders.length
+            ? state.reminders.map(r => `
+                <div class="rounded-2xl bg-cream-200 p-3 flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-bold text-sm ${r.active ? '' : 'line-through opacity-60'}">${escapeHtml(r.title)}</p>
+                    <p class="text-xs text-cocoa-700">${escapeHtml(r.category)} · ${escapeHtml(r.time)}</p>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" data-toggle-reminder="${escapeHtml(r.id)}" class="px-2.5 py-1 rounded-xl text-xs font-semibold ${r.active ? 'bg-cocoa-900 text-cream-100' : 'bg-cream-100 text-cocoa-900'} cursor-pointer">
+                      ${r.active ? 'Ativo' : 'Pausado'}
+                    </button>
+                    <button type="button" data-del-reminder="${escapeHtml(r.id)}" class="px-2 py-1 rounded-xl text-xs font-bold text-crimson-700 hover:bg-blush-100 cursor-pointer">✕</button>
+                  </div>
+                </div>
+              `).join('')
+            : `<div class="rounded-2xl bg-cream-200 p-4 text-center text-xs text-cocoa-700">
+                Nenhum lembrete cadastrado. Adicione seus medicamentos, PrEP/PEP ou retornos abaixo.
+              </div>`;
+
+          openSheet('Lembretes inteligentes', `
+            <div class="space-y-3">
+              <div class="space-y-2">${listHtml}</div>
+              <form id="addReminderForm" class="rounded-2xl bg-cream-200 p-3.5 space-y-2.5">
+                <p class="font-bold text-xs uppercase tracking-wider text-cocoa-700">Novo lembrete</p>
+                <input name="title" required placeholder="Ex: Medicamento ou retorno" class="w-full px-3 py-2 rounded-xl bg-cream-100 text-cocoa-900 text-xs border border-cocoa-900/15" />
+                <div class="grid grid-cols-2 gap-2">
+                  <input name="time" type="time" required class="px-3 py-2 rounded-xl bg-cream-100 text-cocoa-900 text-xs border border-cocoa-900/15" />
+                  <select name="category" class="px-3 py-2 rounded-xl bg-cream-100 text-cocoa-900 text-xs border border-cocoa-900/15">
+                    <option value="Medicamento">Medicamento</option>
+                    <option value="PrEP/PEP">PrEP/PEP</option>
+                    <option value="Retorno">Retorno</option>
+                  </select>
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-cocoa-900 text-cream-100 text-xs font-bold hover:bg-cocoa-700 transition cursor-pointer">
+                  Adicionar lembrete
+                </button>
+              </form>
+              ${renderDataManagementCard('reminders')}
+            </div>
+          `);
+
+          const body = document.getElementById('sheetBody');
+          body.querySelectorAll('[data-toggle-reminder]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-toggle-reminder');
+              state.reminders = state.reminders.map(r => (r.id === id ? { ...r, active: !r.active } : r));
+              saveState();
+              renderApp();
+              openHealthSheet('reminders');
+            });
+          });
+          body.querySelectorAll('[data-del-reminder]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-del-reminder');
+              state.reminders = state.reminders.filter(r => r.id !== id);
+              saveState();
+              renderApp();
+              openHealthSheet('reminders');
+              showToast('Lembrete removido');
+            });
+          });
+          document.getElementById('addReminderForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            state.reminders.unshift({
+              id: 'rem_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+              title: String(fd.get('title') || '').trim(),
+              time: String(fd.get('time') || '').trim(),
+              category: String(fd.get('category') || 'Medicamento'),
+              active: true,
+            });
+            saveState();
+            renderApp();
+            openHealthSheet('reminders');
+            showToast('Lembrete salvo');
+          });
+          bindDataManagement('reminders', () => openHealthSheet('reminders'));
+          return;
+        }
+
+        if (key === 'appointments') {
+          const listHtml = state.appointments.length
+            ? state.appointments.map(a => `
+                <div class="rounded-2xl bg-cream-200 p-3.5 space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <p class="font-bold text-sm">${escapeHtml(a.title)}</p>
+                    <span class="text-[11px] font-semibold text-cocoa-700">${formatDateBr(a.date)}</span>
+                  </div>
+                  <p class="text-xs text-cocoa-700">${escapeHtml(a.place)}</p>
+                  ${a.notes ? `<p class="text-xs text-cocoa-900/80">${escapeHtml(a.notes)}</p>` : ''}
+                </div>
+              `).join('')
+            : `<div class="rounded-2xl bg-cream-200 p-4 text-center text-xs text-cocoa-700">
+                Nenhuma consulta ou exame registrado. Use o formulário abaixo para adicionar.
+              </div>`;
+
+          openSheet('Histórico de consultas', `
+            <div class="space-y-3">
+              <div class="space-y-2">${listHtml}</div>
+              <form id="addApptForm" class="rounded-2xl bg-cream-200 p-3.5 space-y-2.5">
+                <p class="font-bold text-xs uppercase tracking-wider text-cocoa-700">Registrar consulta ou exame</p>
+                <input name="title" required placeholder="Ex: Consulta ginecológica / Exame" class="w-full px-3 py-2 rounded-xl bg-cream-100 text-cocoa-900 text-xs border border-cocoa-900/15" />
+                <div class="grid grid-cols-2 gap-2">
+                  <input name="place" required placeholder="Local / UBS" class="px-3 py-2 rounded-xl bg-cream-100 text-cocoa-900 text-xs border border-cocoa-900/15" />
+                  <input name="date" type="date" required class="px-3 py-2 rounded-xl bg-cream-100 text-cocoa-900 text-xs border border-cocoa-900/15" />
+                </div>
+                <input name="notes" placeholder="Observações (opcional)" class="w-full px-3 py-2 rounded-xl bg-cream-100 text-cocoa-900 text-xs border border-cocoa-900/15" />
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-cocoa-900 text-cream-100 text-xs font-bold hover:bg-cocoa-700 transition cursor-pointer">
+                  Salvar registro
+                </button>
+              </form>
+              ${renderDataManagementCard('appointments')}
+            </div>
+          `);
+
+          document.getElementById('addApptForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            state.appointments.unshift({
+              id: 'appt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+              title: String(fd.get('title') || '').trim(),
+              place: String(fd.get('place') || '').trim(),
+              date: String(fd.get('date') || '').trim(),
+              notes: String(fd.get('notes') || '').trim(),
+            });
+            saveState();
+            renderApp();
+            openHealthSheet('appointments');
+            showToast('Consulta registrada');
+          });
+          bindDataManagement('appointments', () => openHealthSheet('appointments'));
+          return;
+        }
+
+        if (key === 'preventive') {
+          const p = state.preventive;
+          openSheet('Exame preventivo', `
+            <div class="space-y-3">
+              <form id="preventiveForm" class="space-y-3">
+                <div class="rounded-2xl bg-cream-200 p-3.5 text-xs text-cocoa-900">
+                  ${p.lastExam
+                    ? `Último exame: <strong>${formatDateBr(p.lastExam)}</strong> · Próximo: <strong>${p.nextDue ? formatDateBr(p.nextDue) : 'Não definido'}</strong>`
+                    : 'Nenhum exame preventivo registrado. Preencha os campos abaixo.'}
+                </div>
+                <label class="block space-y-1 text-xs font-semibold">
+                  <span>Último exame</span>
+                  <input type="date" name="lastExam" value="${escapeHtml(p.lastExam)}" class="w-full px-3 py-2 rounded-xl bg-cream-200 text-cocoa-900" />
+                </label>
+                <label class="block space-y-1 text-xs font-semibold">
+                  <span>Método</span>
+                  <select name="method" class="w-full px-3 py-2 rounded-xl bg-cream-200 text-cocoa-900">
+                    <option value="" ${!p.method ? 'selected' : ''}>Selecionar método</option>
+                    <option value="DNA-HPV + Citologia" ${p.method === 'DNA-HPV + Citologia' ? 'selected' : ''}>DNA-HPV + Citologia</option>
+                    <option value="Citologia cervical (Papanicolau)" ${p.method === 'Citologia cervical (Papanicolau)' ? 'selected' : ''}>Citologia cervical (Papanicolau)</option>
+                    <option value="Teste molecular DNA-HPV" ${p.method === 'Teste molecular DNA-HPV' ? 'selected' : ''}>Teste molecular DNA-HPV</option>
+                  </select>
+                </label>
+                <label class="block space-y-1 text-xs font-semibold">
+                  <span>Próximo retorno estimado</span>
+                  <input type="date" name="nextDue" value="${escapeHtml(p.nextDue)}" class="w-full px-3 py-2 rounded-xl bg-cream-200 text-cocoa-900" />
+                </label>
+                <label class="block space-y-1 text-xs font-semibold">
+                  <span>Observações</span>
+                  <textarea name="notes" rows="2" placeholder="Anotações pessoais" class="w-full px-3 py-2 rounded-xl bg-cream-200 text-cocoa-900">${escapeHtml(p.notes)}</textarea>
+                </label>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-cocoa-900 text-cream-100 text-xs font-bold hover:bg-cocoa-700 transition cursor-pointer">
+                  Atualizar preventivo
+                </button>
+              </form>
+              ${renderDataManagementCard('preventive')}
+            </div>
+          `);
+
+          document.getElementById('preventiveForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const lastExam = String(fd.get('lastExam') || '').trim();
+            state.preventive = {
+              lastExam,
+              method: String(fd.get('method') || '').trim(),
+              nextDue: String(fd.get('nextDue') || '').trim(),
+              status: lastExam ? 'Registrado' : 'Não registrado',
+              notes: String(fd.get('notes') || '').trim(),
+            };
+            saveState();
+            renderApp();
+            closeSheet();
+            showToast('Preventivo atualizado');
+          });
+          bindDataManagement('preventive', () => openHealthSheet('preventive'));
+          return;
+        }
+
+        if (key === 'testing') {
+          const t = state.testing;
+          openSheet('Testagem rápida para IST', `
+            <div class="space-y-3">
+              <form id="testingForm" class="space-y-3">
+                <label class="block space-y-1 text-xs font-semibold">
+                  <span>Data da última testagem</span>
+                  <input type="date" name="lastTest" value="${escapeHtml(t.lastTest)}" class="w-full px-3 py-2 rounded-xl bg-cream-200 text-cocoa-900" />
+                </label>
+                <div class="grid grid-cols-2 gap-2.5 text-xs">
+                  <label class="space-y-1 font-semibold">
+                    <span>HIV</span>
+                    <input name="hiv" value="${escapeHtml(t.hiv)}" placeholder="Ex: Não reagente" class="w-full px-3 py-2 rounded-xl bg-cream-200 text-cocoa-900" />
+                  </label>
+                  <label class="space-y-1 font-semibold">
+                    <span>Sífilis</span>
+                    <input name="syphilis" value="${escapeHtml(t.syphilis)}" placeholder="Ex: Não reagente" class="w-full px-3 py-2 rounded-xl bg-cream-200 text-cocoa-900" />
+                  </label>
+                  <label class="space-y-1 font-semibold">
+                    <span>Hepatite B</span>
+                    <input name="hepB" value="${escapeHtml(t.hepB)}" placeholder="Ex: Não reagente" class="w-full px-3 py-2 rounded-xl bg-cream-200 text-cocoa-900" />
+                  </label>
+                  <label class="space-y-1 font-semibold">
+                    <span>Hepatite C</span>
+                    <input name="hepC" value="${escapeHtml(t.hepC)}" placeholder="Ex: Não reagente" class="w-full px-3 py-2 rounded-xl bg-cream-200 text-cocoa-900" />
+                  </label>
+                </div>
+                <p class="text-xs text-cocoa-700 bg-cream-200 rounded-2xl p-3">${escapeHtml(t.windowNote)}</p>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-cocoa-900 text-cream-100 text-xs font-bold hover:bg-cocoa-700 transition cursor-pointer">
+                  Salvar resultados
+                </button>
+              </form>
+              ${renderDataManagementCard('testing')}
+            </div>
+          `);
+
+          document.getElementById('testingForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            state.testing = {
+              ...state.testing,
+              lastTest: String(fd.get('lastTest') || '').trim(),
+              hiv: String(fd.get('hiv') || '').trim(),
+              syphilis: String(fd.get('syphilis') || '').trim(),
+              hepB: String(fd.get('hepB') || '').trim(),
+              hepC: String(fd.get('hepC') || '').trim(),
+            };
+            saveState();
+            renderApp();
+            closeSheet();
+            showToast('Testagem salva');
+          });
+          bindDataManagement('testing', () => openHealthSheet('testing'));
+        }
+      }
+
+      function updateNavStyles() {
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const tab = btn.getAttribute('data-tab');
+          const active = tab === state.activeTab;
+          const pill = btn.querySelector('.nav-pill');
+          const label = btn.querySelector('span:last-child');
+          if (active) {
+            pill.className = 'nav-pill w-12 h-7 rounded-full flex items-center justify-center mb-0.5 transition bg-cream-100 text-cocoa-900';
+            label.className = 'text-[11px] font-bold text-cream-100';
+          } else {
+            pill.className = 'nav-pill w-12 h-7 rounded-full flex items-center justify-center mb-0.5 transition bg-transparent text-cream-200/75';
+            label.className = 'text-[11px] font-medium text-cream-200/75';
+          }
+        });
+      }
+
+      function bindDynamicEvents() {
+        const main = document.getElementById('mainContent');
+        main.querySelectorAll('[data-goto-tab]').forEach(el => {
+          el.addEventListener('click', () => {
+            state.activeTab = el.getAttribute('data-goto-tab');
+            saveState();
+            renderApp();
+          });
+        });
+        main.querySelectorAll('[data-health-sheet]').forEach(el => {
+          el.addEventListener('click', () => openHealthSheet(el.getAttribute('data-health-sheet')));
+        });
+        main.querySelectorAll('[data-topic]').forEach(el => {
+          el.addEventListener('click', () => openTopicSheet(el.getAttribute('data-topic')));
+        });
+        main.querySelectorAll('[data-safety]').forEach(el => {
+          el.addEventListener('click', () => openSafetySheet(el.getAttribute('data-safety')));
+        });
+      }
+
+      function renderApp() {
+        const main = document.getElementById('mainContent');
+        if (state.activeTab === 'conhecimento') main.innerHTML = renderConhecimento();
+        else if (state.activeTab === 'seguranca') main.innerHTML = renderSeguranca();
+        else if (state.activeTab === 'saude') main.innerHTML = renderSaude();
+        else main.innerHTML = renderInicio();
+
+        updateNavStyles();
+        bindDynamicEvents();
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.getAttribute('data-tab');
+          saveState();
+          renderApp();
+        });
+      });
+
+      const discreetOverlay = document.getElementById('discreetOverlay');
+      const pinUnlockBox = document.getElementById('pinUnlockBox');
+      const unlockPinInput = document.getElementById('unlockPinInput');
+      const unlockPinError = document.getElementById('unlockPinError');
+
+      function applyLockOverlay() {
+        const locked = Boolean(state.locked);
+        discreetOverlay.classList.toggle('hidden', !locked);
+        if (locked) {
+          const hasPin = Boolean(state.pinHash);
+          pinUnlockBox.classList.toggle('hidden', !hasPin);
+          unlockPinError.classList.add('hidden');
+          unlockPinInput.value = '';
+          if (hasPin) unlockPinInput.focus();
+        }
+      }
+
+      document.getElementById('lockBtn').addEventListener('click', () => {
+        state.locked = true;
+        saveState();
+        applyLockOverlay();
+      });
+
+      document.getElementById('unlockBtn').addEventListener('click', async () => {
+        if (state.pinHash) {
+          const enteredHash = await hashPin(unlockPinInput.value);
+          if (enteredHash !== state.pinHash) {
+            unlockPinError.classList.remove('hidden');
+            return;
+          }
+        }
+        state.locked = false;
+        saveState();
+        applyLockOverlay();
+      });
+
+      unlockPinInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') document.getElementById('unlockBtn').click();
+      });
+
+      document.getElementById('closeSheetBtn').addEventListener('click', closeSheet);
+      document.getElementById('sheetModal').addEventListener('click', e => {
+        if (e.target.id === 'sheetModal') closeSheet();
+      });
+
+      renderApp();
+      applyLockOverlay();
+    })();
+  </script>
+</body>
+</html>
